@@ -443,7 +443,9 @@ func _get(property)->Variant:
 func _get_property_list():
 	var prop_dict = _get_prop_dictionary()
 	_filter_prop_dictionary(prop_dict)
-	return prop_dict.values()
+	var props: Array[Dictionary] = []
+	props.assign(prop_dict.values())
+	return props
 
 
 # A wrapper around built-in notify_property_list_changed()
