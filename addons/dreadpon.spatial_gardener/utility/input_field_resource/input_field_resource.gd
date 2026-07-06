@@ -16,7 +16,7 @@ extends Resource
 enum PropActionLifecycle {BEFORE_DO, AFTER_DO, AFTER_UNDO}
 
 
-const Logger = preload("../logger.gd")
+const CustomLogger = preload("../logger.gd")
 const FunLib = preload("../fun_lib.gd")
 
 const PropAction = preload("prop_action.gd")
@@ -77,7 +77,7 @@ signal prop_list_changed(prop_names)
 func _init():
 	set_meta("class", "InputFieldResource")
 	resource_name = "InputFieldResource"
-	logger = Logger.get_for(self)
+	logger = CustomLogger.get_for(self)
 	FunLib.ensure_signal(self.prop_action_executed, _on_prop_action_executed)
 
 
@@ -428,12 +428,12 @@ func _filter_prop_dictionary(prop_dict: Dictionary) -> Dictionary:
 	return prop_dict
 
 
-func _set(property, val):
-	pass
+func _set(property, val)->bool:
+	return false
 
 
-func _get(property):
-	pass
+func _get(property)->Variant:
+	return null
 
 
 # Default functionality for _get_property_list():
@@ -443,7 +443,9 @@ func _get(property):
 func _get_property_list():
 	var prop_dict = _get_prop_dictionary()
 	_filter_prop_dictionary(prop_dict)
-	return prop_dict.values()
+	var props: Array[Dictionary] = []
+	props.assign(prop_dict.values())
+	return props
 
 
 # A wrapper around built-in notify_property_list_changed()
