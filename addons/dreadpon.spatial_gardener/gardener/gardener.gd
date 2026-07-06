@@ -787,7 +787,7 @@ func _set(property, val):
 
 
 func _get_property_list():
-      var props: Array[Dictionary] = [
+	return [
 		{
 			"name": "file_management/garden_work_directory",
 			"type": TYPE_STRING,
@@ -818,7 +818,7 @@ func _get_property_list():
 			"usage": PROPERTY_USAGE_NO_EDITOR,
 		},
 	]
-return props
+
 
 # Warning to be displayed in editor SceneTree
 func _get_configuration_warnings():
