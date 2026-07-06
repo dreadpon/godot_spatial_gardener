@@ -235,7 +235,7 @@ func _forward_3d_gui_input(camera, event):
 	if !handled:
 		plugin_input(event)
 	
-	return handled
+	return EditorPlugin.AFTER_GUI_INPUT_STOP if handled else EditorPlugin.AFTER_GUI_INPUT_PASS
 
 
 func plugin_input(event):
