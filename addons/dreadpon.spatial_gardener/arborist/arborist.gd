@@ -662,7 +662,7 @@ func _set(property, val):
 
 
 func _get_property_list():
-	var props := [
+	var props: Array[Dictionary] = [
 		{
 			"name": "octree_managers",
 			"type": TYPE_ARRAY,
