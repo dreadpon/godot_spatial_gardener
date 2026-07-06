@@ -787,7 +787,7 @@ func _set(property, val):
 
 
 func _get_property_list():
-	return [
+      var props: Array[Dictionary] = [
 		{
 			"name": "file_management/garden_work_directory",
 			"type": TYPE_STRING,
