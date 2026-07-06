@@ -818,7 +818,7 @@ func _get_property_list():
 			"usage": PROPERTY_USAGE_NO_EDITOR,
 		},
 	]
-
+return props
 
 # Warning to be displayed in editor SceneTree
 func _get_configuration_warnings():
