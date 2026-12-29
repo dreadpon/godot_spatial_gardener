@@ -5,6 +5,30 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 <br/><br/>
 
+## v1.5.0 (StrandedFrog fork) - Unreleased
+
+First version of this fork, based on dreadpon's v1.4.1.
+
+### Changed
+
+#### Godot 4.8 port
+- Merge upstream Pull Request [#84](https://github.com/dreadpon/godot_spatial_gardener/pull/84) 'Compatibility with Godot 4.7' from [DarkGrey456](https://github.com/DarkGrey456)
+- Merge upstream Pull Request [#82](https://github.com/dreadpon/godot_spatial_gardener/pull/82) '4.6 Fix - theme_adapter errors caused by the new default theme' from [Digletto](https://github.com/Digletto)
+
+#### Plants
+- Show the name of the spawned scene on plants that have no mesh to preview
+- Keep a plant in its slot when replacing it with `Import Plant Data`
+
+### Fixed
+
+- Fix checkboxes and labels showing on the wrong plant after importing a plant or undoing its removal
+- Fix `Import Plant Data` and `Import Greenhouse Data` changing the rotation of plants. Existing JSON files are fine, only the import was wrong
+- Merge upstream Pull Request [#81](https://github.com/dreadpon/godot_spatial_gardener/pull/81) 'Import/Export bug fix - Check if _replace_dialog exists before hiding' from [Digletto](https://github.com/Digletto)
+- Fix a possible editor crash when changing the work directory (Toolshed and Greenhouse now reload at the end of the frame), based on a fix from [Brick-Frog](https://github.com/Brick-Frog/godot_spatial_gardener)
+- Fix a possible error when updating LODs, based on a fix from [Brick-Frog](https://github.com/Brick-Frog/godot_spatial_gardener)
+
+<br/><br/>
+
 ## [v1.4.1](https://github.com/dreadpon/godot_spatial_gardener/releases/tag/v1.4.1) - 2025-03-05
 
 ### Changed

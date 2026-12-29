@@ -3,7 +3,7 @@ name: Bug report
 about: Create a bug report to help improve this project
 title: "[BUG]"
 labels: ''
-assignees: dreadpon
+assignees: ''
 
 ---
 

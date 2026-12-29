@@ -9,6 +9,12 @@
 
 </br>
 
+> **This is an unofficial fork** of [dreadpon's Spatial Gardener](https://github.com/dreadpon/godot_spatial_gardener), which has had no release since March 2025. All credit for the plugin goes to dreadpon.
+>
+> StrandedFrog maintains it for its own game, on the Godot version that game uses (currently 4.8). Bug reports are welcome, but support is not guaranteed.
+
+</br>
+
 ## What is it for?
 
 It's meant to simplify foliage placement in a natural-feeling way without having to use heightmap terrain or writing procedural placement algorithms.
@@ -23,9 +29,9 @@ This is a single player plugin and works best with finite medium-sized scenes. T
 
 ## Stability
 
-Current stable release requires at least Godot v4.2.
+This fork is used with Godot 4.8. Other versions are not tested.
 
-Want a test-drive? Go to [Releases](https://github.com/dreadpon/godot_spatial_gardener/releases) and get the most recent windows build: `godot_spatial_gardener_showcase_windows_x64_<version>.zip`.
+Want a test-drive? Go to the original project's [Releases](https://github.com/dreadpon/godot_spatial_gardener/releases) and get the most recent windows build: `godot_spatial_gardener_showcase_windows_x64_<version>.zip`.
 
 ![Test-drive](https://raw.githubusercontent.com/dreadpon/godot_spatial_gardener_media/main/readme/rdm_showcase_gif_lossy.gif)
 
@@ -64,9 +70,9 @@ If you want to report a bug or request a feature, you should do so on GitHub usi
 
 </br>
 
-## Sponsor this project
+## Sponsor the original author
 
-You're welcome to support me on:
+These links go to dreadpon, the original author, not to StrandedFrog:
 
 - **[<img src="https://raw.githubusercontent.com/dreadpon/godot_spatial_gardener_media/main/marketing_artwork/Digital-Patreon-Logo_FieryCoral.png" width="16" style="margin-right:4px"/> Patreon](https://www.patreon.com/dreadpon)**
 - **[<img src="https://raw.githubusercontent.com/dreadpon/godot_spatial_gardener_media/main/marketing_artwork/Boosty_Color.png" width="16" style="margin-right:4px"/> Boosty](https://boosty.to/dreadpon)**
@@ -78,7 +84,7 @@ Or with crypto:
 
 This will help make updates for this plugin and embark on new exciting projects!
 
-You can also join me on Discord:
+dreadpon's Discord:
 
 - **[<img src="https://raw.githubusercontent.com/dreadpon/godot_spatial_gardener_media/main/marketing_artwork/Discord-Logo-Color.png" width="16" style="margin-right:4px"/> Discord](https://discord.gg/CzRSk8E)**
 
