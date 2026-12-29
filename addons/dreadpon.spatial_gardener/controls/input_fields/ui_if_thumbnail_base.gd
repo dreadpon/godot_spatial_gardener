@@ -266,7 +266,7 @@ func _queue_thumbnail(res:Resource, thumb: Node):
 	if resource_path == "":
 		thumb.set_thumbnail(null)
 		if res:
-			thumb.set_alt_text(res.resource_name)
+			thumb.set_alt_text(_get_alt_text_for_resource(res))
 		else:
 			thumb.set_alt_text("None")
 	else:
@@ -288,6 +288,20 @@ func _get_resource_path_for_resource(resource:Resource):
 		return resource.resource_path
 	else:
 		return ""
+
+
+# Find a text to display when a given resource has no preview
+func _get_alt_text_for_resource(resource:Resource) -> String:
+	var LOD_variant = null
+	match FunLib.get_obj_class_string(resource):
+		"Greenhouse_PlantState":
+			if resource.plant.mesh_LOD_variants.size() >= 1:
+				LOD_variant = resource.plant.mesh_LOD_variants[0]
+		"Greenhouse_LODVariant":
+			LOD_variant = resource
+	if LOD_variant && LOD_variant.spawned_spatial && LOD_variant.spawned_spatial.resource_path != "":
+		return LOD_variant.spawned_spatial.resource_path.get_file().get_basename()
+	return resource.resource_name
 
 
 # Callback to assign a thumbnail after it was generated

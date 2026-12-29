@@ -47,13 +47,13 @@ func create_and_start_gardener_editing():
 	FunLib.free_children(self)
 	
 	gardener = Gardener.new()
+	gardener.garden_work_directory = greenhouse_path
 	add_child(gardener, true)
 	
 	editor_selection.clear()
 	editor_selection.add_node(gardener)
 	
 	gardener.owner = get_tree().get_edited_scene_root()
-	gardener.garden_work_directory = greenhouse_path
 	gardener.gardening_collision_mask = pow(2, 0)
 	
 	for plant_state in gardener.greenhouse.greenhouse_plant_states:

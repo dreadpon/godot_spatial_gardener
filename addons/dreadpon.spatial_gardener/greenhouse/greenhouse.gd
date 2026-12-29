@@ -126,8 +126,10 @@ func _create_input_field(_base_control:Control, _resource_previewer, prop:String
 	return input_field
 
 
-func add_plant_from_dict(plant_data: Dictionary, str_version: int = 1) -> int:
-	var new_idx = greenhouse_plant_states.size()
+# Adds the plant at the end if new_idx is negative
+func add_plant_from_dict(plant_data: Dictionary, str_version: int = 1, new_idx: int = -1) -> int:
+	if new_idx < 0:
+		new_idx = greenhouse_plant_states.size()
 	request_prop_action(PA_ArrayInsert.new(
 		"plant_types/greenhouse_plant_states", 
 		Greenhouse_PlantState.new().ifr_from_dict(plant_data, true, str_version), 
@@ -175,13 +177,18 @@ func set_plant_state_label(index:int, label_text:String):
 		grid_container_plant_thumbnails_nd.set_thumb_interaction_feature_with_data(UI_ActionThumbnail_GD.InteractionFlags.EDIT_LABEL, label_text, {"index": index})
 
 
+# Match checkboxes and labels of all thumbnails to their Greenhouse_PlantState
+func refresh_plant_state_thumbnails():
+	for i in range(0, greenhouse_plant_states.size()):
+		select_plant_state_for_brush(i, greenhouse_plant_states[i].plant_brush_active)
+		set_plant_state_label(i, greenhouse_plant_states[i].plant_label)
+
+
 func on_if_tree_entered(input_field:UI_InputField):
 	super.on_if_tree_entered(input_field)
 	
 	if input_field.prop_name == "plant_types/greenhouse_plant_states":
-		for i in range(0, greenhouse_plant_states.size()):
-			select_plant_state_for_brush(i, greenhouse_plant_states[i].plant_brush_active)
-			set_plant_state_label(i, greenhouse_plant_states[i].plant_label)
+		refresh_plant_state_thumbnails()
 
 
 func plant_count_updated(plant_index, new_count):
@@ -319,8 +326,7 @@ func on_prop_action_executed(prop_action:PropAction, final_val):
 		"plant_types/greenhouse_plant_states":
 			match prop_action_class:
 				"PA_ArrayInsert":
-					select_plant_state_for_brush(prop_action.index, final_val[prop_action.index].plant_brush_active)
-					set_plant_state_label(prop_action.index, final_val[prop_action.index].plant_label)
+					refresh_plant_state_thumbnails.call_deferred()
 	
 
 
@@ -348,6 +354,9 @@ func on_prop_action_executed_on_plant_state_plant(prop_action, final_val, plant,
 
 
 func on_prop_action_executed_on_LOD_variant(prop_action, final_val, LOD_variant, plant, plant_state):
+	if prop_action.prop == "spawned_spatial" && grid_container_plant_thumbnails_nd:
+		grid_container_plant_thumbnails_nd._update_thumbnail(plant_state, greenhouse_plant_states.find(plant_state))
+	
 	prop_action_executed_on_LOD_variant.emit(prop_action, final_val, LOD_variant, plant, plant_state)
 
 

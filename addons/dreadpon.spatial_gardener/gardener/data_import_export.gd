@@ -161,7 +161,7 @@ func _import_process_data(plant_idx: int, data, replace_existing: bool):
 			str_version = 0
 	
 	if !plant_data.is_empty():
-		plant_idx = greenhouse.add_plant_from_dict(plant_data, str_version)
+		plant_idx = greenhouse.add_plant_from_dict(plant_data, str_version, plant_idx if replace_existing else -1)
 	
 	if !placeform_data.is_empty():
 		var placeforms := []

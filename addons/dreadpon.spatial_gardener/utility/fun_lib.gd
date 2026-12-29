@@ -115,9 +115,9 @@ static func str_to_transform3d(string: String, str_version: int) -> Transform3D:
 		1:
 			var split = string.split_floats(', ')
 			return Transform3D(
-				Vector3(split[0], split[3], split[6]), 
-				Vector3(split[1], split[4], split[7]), 
-				Vector3(split[2], split[5], split[8]), 
+				Vector3(split[0], split[1], split[2]), 
+				Vector3(split[3], split[4], split[5]), 
+				Vector3(split[6], split[7], split[8]), 
 				Vector3(split[9], split[10], split[11]))
 		_:
 			push_error("Unsupported str version: %d" % [str_version])

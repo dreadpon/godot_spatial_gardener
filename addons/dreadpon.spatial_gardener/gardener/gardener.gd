@@ -103,7 +103,7 @@ func update_plugin_ver():
 
 
 static func get_plugin_ver():
-	return '1.4.1'
+	return '1.5.0'
 
 
 static func get_storage_ver():
@@ -490,11 +490,18 @@ func set_garden_work_directory(val):
 	garden_work_directory = val
 	
 	if !Engine.is_editor_hint(): return
-	# If we changed a directory, reload everything that resides there
 	if changed:
 		if is_inside_tree():
-			reload_resources()
-		validate_initialized_for_edit()
+			_on_garden_work_directory_changed.call_deferred()
+		else:
+			validate_initialized_for_edit()
+
+
+# If we changed a directory, reload everything that resides there
+func _on_garden_work_directory_changed():
+	if !is_inside_tree(): return
+	reload_resources()
+	validate_initialized_for_edit()
 
 
 func set_initialized_for_edit(val):
@@ -787,7 +794,7 @@ func _set(property, val):
 
 
 func _get_property_list():
-	return [
+	var props: Array[Dictionary] = [
 		{
 			"name": "file_management/garden_work_directory",
 			"type": TYPE_STRING,
@@ -818,6 +825,7 @@ func _get_property_list():
 			"usage": PROPERTY_USAGE_NO_EDITOR,
 		},
 	]
+	return props
 
 
 # Warning to be displayed in editor SceneTree
