@@ -21,6 +21,7 @@ First version of this fork, based on dreadpon's v1.4.1.
 
 ### Fixed
 
+- Fix octree nodes being repaired on every load (`FIXING ... corruption` messages). Scenes saved with an older version are repaired one last time: save them in the editor to keep the result
 - Fix checkboxes and labels showing on the wrong plant after importing a plant or undoing its removal
 - Fix `Import Plant Data` and `Import Greenhouse Data` changing the rotation of plants. Existing JSON files are fine, only the import was wrong
 - Merge upstream Pull Request [#81](https://github.com/dreadpon/godot_spatial_gardener/pull/81) 'Import/Export bug fix - Check if _replace_dialog exists before hiding' from [Digletto](https://github.com/Digletto)

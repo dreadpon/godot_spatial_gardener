@@ -29,8 +29,10 @@ const Greenhouse_LODVariant = preload("../../greenhouse/greenhouse_LOD_variant.g
 @export var max_members:int
 @export var min_leaf_extent:float
 
-@export var octant:int
-@export var is_leaf:bool
+# Defaults must match the values set in _init()
+# Godot doesn't save properties that are equal to their default
+@export var octant:int = -1
+@export var is_leaf:bool = true
 
 @export var center_pos:Vector3
 @export var extent:float
